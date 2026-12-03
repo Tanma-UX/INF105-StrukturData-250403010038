@@ -69,6 +69,26 @@ tinggi 0.
             self.postorder_traversal(node.right, result)
             result.append(node.data)
         return result
+
+    def level_order_traversal(self):
+            """Penelusuran BFS (Level demi Level) menggunakan LinkedQueue kustom."""
+            if self.root is None:
+                return []
+
+            result = []
+            queue = LinkedQueue()
+            queue.enqueue(self.root)
+
+            while not queue.is_empty():
+                current = queue.dequeue()
+                result.append(current.data)
+
+                if current.left is not None:
+                    queue.enqueue(current.left)
+                if current.right is not None:
+                    queue.enqueue(current.right)
+
+            return result
    
 def calculate_total_size(node):
     """Menghitung total ukuran (KB) dengan Post-Order Traversal."""
@@ -78,6 +98,30 @@ def calculate_total_size(node):
     right_size = calculate_total_size(node.right)
     own_size = node.data[1]
     return left_size + right_size + own_size
+
+def build_tree_from_traversal(preorder_list, inorder_list):
+    """Merekonstruksi Binary Tree dari urutan Pre-Order dan In-Order."""
+    if not preorder_list or not inorder_list:
+        return None
+
+    # Elemen pertama Pre-Order selalu merupakan Root
+    root_val = preorder_list[0]
+    root = TreeNode(root_val)
+
+    # Temukan indeks Root pada In-Order untuk membagi Subtree Kiri & Kanan
+    mid_idx = inorder_list.index(root_val)
+  
+    # Rekursi untuk membangun Subtree Kiri dan Subtree Kanan
+    root.left = build_tree_from_traversal(
+        preorder_list[1 : mid_idx + 1],
+        inorder_list[:mid_idx]
+    )
+    root.right = build_tree_from_traversal(
+        preorder_list[mid_idx + 1 :],
+        inorder_list[mid_idx + 1 :]
+    )
+    
+    return root
 
 # Jawaban Hasil 1
 if __name__ == "__main__":
@@ -93,7 +137,7 @@ if __name__ == "__main__":
     print("Jumlah simpul daun:", tree.count_leaves(tree.root))
 
 
-#jawaban 2
+# Jawaban Hasil 2
     print("\nPre-Order  :", tree.preorder_traversal(tree.root))
     print("In-Order   :", tree.inorder_traversal(tree.root))
     print("Post-Order :", tree.postorder_traversal(tree.root))
@@ -106,3 +150,16 @@ if __name__ == "__main__":
     fs.root.right.left = TreeNode(("Video_Demo.mp4", 15000))
 
     print("\nTotal ukuran Root:", calculate_total_size(fs.root), "KB")
+
+# Jawaban Hasil 3
+    print("\nLevel-Order:", tree.level_order_traversal())
+
+    pre_seq = ["A", "B", "D", "E", "C", "F"]
+    in_seq = ["D", "B", "E", "A", "C", "F"]
+
+    rebuilt = BinaryTree()                  # bungkus ke BinaryTree
+    rebuilt.root = build_tree_from_traversal(pre_seq, in_seq)
+
+    hasil_post = rebuilt.postorder_traversal(rebuilt.root)
+    print("Post-Order hasil rekonstruksi:", hasil_post)
+    print("Sesuai harapan?", hasil_post == ["D", "E", "B", "F", "C", "A"])
