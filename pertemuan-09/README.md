@@ -13,8 +13,7 @@ Hasilnya:
 pertemuan-09/png/Hasil Tugas 2.png
 
 
-3. Tidak, karena binary Tree tidak dapat direkonstruksi secara unik hanya berdasarkan Pre-Order dan Post-Order karena kedua urutan tersebut tidak selalu memberikan informasi yang cukup untuk menentukan apakah sebuah anak berada di sebelah kiri atau kanan induknya.
-
+3. Tidak, karena Binary Tree tidak selalu dapat direkonstruksi secara unik hanya menggunakan Pre-Order dan Post-Order. Contohnya, pohon A dengan anak kiri B dan pohon A dengan anak kanan B mempunyai hasil Pre-Order yang sama, yaitu A, B, dan Post-Order yang sama, yaitu B, A. Oleh karena itu, diperlukan informasi tambahan seperti In-Order.
 Hasilnya:
 pertemuan-09/png/Hasil Tugas 3.png
 
