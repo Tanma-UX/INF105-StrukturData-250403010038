@@ -1,6 +1,5 @@
 """Implementasi Binary Search Tree (BST) Kustom & Simulasi Rotasi AVL."""
 
-
 class BSTNode:
     """Representasi satu simpul pada Binary Search Tree di memori Heap."""
 

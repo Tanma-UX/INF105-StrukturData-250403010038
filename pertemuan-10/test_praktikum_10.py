@@ -1,7 +1,6 @@
 import unittest
 from praktikum_10 import BSTNode, BinarySearchTree, left_rotate, right_rotate
 
-
 class TestBSTAndAVL(unittest.TestCase):
     def setUp(self):
         self.bst = BinarySearchTree()
@@ -67,7 +66,6 @@ class TestBSTAndAVL(unittest.TestCase):
         self.assertEqual(new_root_rr.key, 20)
         self.assertEqual(new_root_rr.left.key, 10)
         self.assertEqual(new_root_rr.right.key, 30)
-
 
 if __name__ == "__main__":
     unittest.main()
