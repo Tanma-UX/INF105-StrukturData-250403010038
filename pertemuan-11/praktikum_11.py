@@ -51,7 +51,66 @@ class GraphMatrix:
         for row in self.matrix:
             print(" ".join(f"{val:2d}" for val in row))
 
-
+class GraphList: 
+    """Representasi Graf menggunakan Adjacency List (Hemat Memori O(V + E)).""" 
+    def __init__(self, directed=False): 
+        self.adj_list = {} 
+        self.directed = directed 
+ 
+    def add_vertex(self, vertex): 
+        """Menambahkan simpul baru ke dalam graf.""" 
+        if vertex not in self.adj_list: 
+            self.adj_list[vertex] = [] 
+ 
+    def add_edge(self, u, v): 
+        """Menambahkan sisi dari simpul u ke v.""" 
+        self.add_vertex(u) 
+        self.add_vertex(v) 
+        if v not in self.adj_list[u]: 
+            self.adj_list[u].append(v) 
+        if not self.directed and u not in self.adj_list[v]: 
+            self.adj_list[v].append(u) 
+ 
+    def bfs(self, start_vertex): 
+        """Breadth-First Search menggunakan LinkedQueue kustom.""" 
+        if start_vertex not in self.adj_list: 
+            raise ValueError(f"Simpul awal '{start_vertex}' tidak ditemukan!") 
+ 
+        visited = set() 
+        queue = LinkedQueue() 
+        result = [] 
+ 
+        visited.add(start_vertex) 
+        queue.enqueue(start_vertex) 
+ 
+        while not queue.is_empty(): 
+            current = queue.dequeue() 
+            result.append(current) 
+ 
+            for neighbor in self.adj_list[current]: 
+                if neighbor not in visited: 
+                    visited.add(neighbor) 
+                    queue.enqueue(neighbor) 
+ 
+        return result 
+ 
+    def dfs(self, start_vertex): 
+        """Depth-First Search menggunakan rekursi dan visited set.""" 
+        if start_vertex not in self.adj_list: 
+            raise ValueError(f"Simpul awal '{start_vertex}' tidak ditemukan!") 
+ 
+        visited = set() 
+        result = [] 
+        self._dfs_recursive(start_vertex, visited, result)
+        return result 
+ 
+    def _dfs_recursive(self, current, visited, result): 
+        visited.add(current) 
+        result.append(current) 
+ 
+        for neighbor in self.adj_list[current]: 
+            if neighbor not in visited: 
+                self._dfs_recursive(neighbor, visited, result) 
 
 # Tugas 1:
 
@@ -65,3 +124,22 @@ if __name__ == "__main__":
     graph.add_edge(3, 4)
 
     graph.display()
+
+# Tugas 2:
+
+    gl = GraphList(directed=False)
+
+    edges = [
+        ("Malang", "Surabaya"),
+        ("Malang", "Blitar"),
+        ("Surabaya", "Gresik"),
+        ("Surabaya", "Mojokerto"),
+        ("Blitar", "Kediri"),
+        ("Mojokerto", "Kediri")
+    ]
+
+    for u, v in edges:
+        gl.add_edge(u, v)
+
+    print("Hasil BFS:", gl.bfs("Malang"))
+    print("Hasil DFS:", gl.dfs("Malang"))
