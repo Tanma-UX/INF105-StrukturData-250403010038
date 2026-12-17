@@ -16,3 +16,5 @@ Hasilnya: pertemuan-11/png/Hasil-2.png
 Dengan cara tersebut, ketika tujuan ditemukan, jalur yang diperoleh merupakan jalur dengan jumlah sisi paling sedikit. Sementara itu, DFS menelusuri satu jalur sedalam mungkin sebelum mencoba jalur lainnya. Akibatnya, DFS dapat menemukan jalur yang lebih panjang terlebih dahulu meskipun sebenarnya terdapat jalur lain yang lebih pendek.
 
 Hasilnya : pertemuan-11/png/Hasil-3.png
+
+4. Hasil dari pengujian unittest: pertemuan-11/png/Hasil-unittest.png
