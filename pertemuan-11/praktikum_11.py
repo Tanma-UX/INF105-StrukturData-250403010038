@@ -51,6 +51,8 @@ class GraphMatrix:
         for row in self.matrix:
             print(" ".join(f"{val:2d}" for val in row))
 
+
+
 # Tugas 1:
 
 if __name__ == "__main__":
