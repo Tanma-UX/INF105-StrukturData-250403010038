@@ -11,3 +11,8 @@ Hasilnya: pertemuan-11/png/Hasil-1.png
 2. perintah visited.add(neighbor) harus dilakukan ketika simpul dimasukkan ke dalam antrean (enqueue) agar simpul tersebut langsung ditandai sebagai simpul yang sudah ditemukan. Hal ini penting karena dalam graf, satu simpul dapat terhubung dengan beberapa simpul lainnya. Jika penandaan baru dilakukan ketika simpul dikeluarkan dari antrean (dequeue), simpul yang sama dapat dimasukkan berkali-kali melalui hubungan yang berbeda. Akibatnya, antrean menjadi tidak efisien dan proses penelusuran dapat mengalami pengulangan yang tidak diperlukan. Dengan menandai simpul saat enqueue, setiap simpul cukup dimasukkan ke dalam antrean satu kali sehingga proses BFS lebih teratur dan terhindar dari infinite loop.
 
 Hasilnya: pertemuan-11/png/Hasil-2.png
+
+3. BFS menjamin ditemukannya jalur terpendek berdasarkan jumlah sisi karena algoritma ini melakukan penelusuran secara bertingkat, dimulai dari simpul yang paling dekat dengan simpul awal. BFS memeriksa seluruh kemungkinan jalur dengan jumlah sisi yang lebih sedikit terlebih dahulu sebelum melanjutkan ke jalur yang lebih jauh.
+Dengan cara tersebut, ketika tujuan ditemukan, jalur yang diperoleh merupakan jalur dengan jumlah sisi paling sedikit. Sementara itu, DFS menelusuri satu jalur sedalam mungkin sebelum mencoba jalur lainnya. Akibatnya, DFS dapat menemukan jalur yang lebih panjang terlebih dahulu meskipun sebenarnya terdapat jalur lain yang lebih pendek.
+
+Hasilnya : pertemuan-11/png/Hasil-3.png
