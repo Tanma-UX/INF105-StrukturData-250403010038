@@ -46,3 +46,5 @@ Nilai 30 kemudian dibandingkan dengan child berikutnya, yaitu 80 dan 10. Karena 
 
    [90, 80, 70, 30, 10, 60, 50]
 Proses berhenti karena susunan MaxHeap sudah memenuhi aturan bahwa parent harus lebih besar atau sama dengan child-nya, dengan demikian, nilai yang berhasil diambil melalui `extract_max()` adalah **95**.
+
+Hasilnya: pertemuan-12/png/Hasil-2.png (Hasilnya berdasarkan data dari unittest)

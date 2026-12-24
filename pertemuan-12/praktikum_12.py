@@ -140,17 +140,37 @@ def heap_sort_ascending(data_list):
         sorted_result.append(heap.extract_min())
     return sorted_result
             
-# Tugas 1:
 if __name__ == "__main__":
+
+    # Tugas 1: Pengujian MinHeap
     h = MinHeap()
 
     for value in [40, 20, 60, 10, 50, 30]:
         h.insert(value)
 
+    print("=== MIN HEAP ===")
     print("Isi MinHeap:", h._heap)
     print("Elemen terkecil:", h.peek())
-
     print("Extract pertama:", h.extract_min())
     print("Extract kedua:", h.extract_min())
+    print("Heap setelah extract:", h._heap)
 
-    print("Isi MinHeap setelah extract:", h._heap)
+    # Tugas 2: Pengujian MaxHeap
+    max_heap = MaxHeap()
+
+    for value in [90, 80, 70, 30, 10, 60, 50]:
+        max_heap.insert(value)
+
+    print("\n=== MAX HEAP ===")
+    max_heap.insert(95)
+
+    print("Setelah insert 95:", max_heap._heap)
+    print("Extract maksimum:", max_heap.extract_max())
+    print("MaxHeap setelah extract:", max_heap._heap)
+
+    # Pengujian Heap Sort
+    data = [38, 27, 43, 3, 9, 82, 10]
+
+    print("\n=== HEAP SORT ===")
+    print("Data awal:", data)
+    print("Data terurut:", heap_sort_ascending(data))
