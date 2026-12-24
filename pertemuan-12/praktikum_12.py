@@ -140,7 +140,7 @@ def heap_sort_ascending(data_list):
         sorted_result.append(heap.extract_min())
     return sorted_result
             
-# # Tugas 1:
+# Tugas 1:
 if __name__ == "__main__":
     h = MinHeap()
 
