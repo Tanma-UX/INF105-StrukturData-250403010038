@@ -48,3 +48,5 @@ Nilai 30 kemudian dibandingkan dengan child berikutnya, yaitu 80 dan 10. Karena 
 Proses berhenti karena susunan MaxHeap sudah memenuhi aturan bahwa parent harus lebih besar atau sama dengan child-nya, dengan demikian, nilai yang berhasil diambil melalui `extract_max()` adalah **95**.
 
 Hasilnya: pertemuan-12/png/Hasil-2.png (Hasilnya berdasarkan data dari unittest)
+
+3. Variabel self._counter digunakan sebagai pemecah seri ketika terdapat dua atau lebih tugas yang memiliki nilai prioritas sama. Variabel tersebut mencatat urutan masuk setiap tugas sehingga tugas yang dimasukkan lebih dahulu akan dikeluarkan lebih dahulu. Hal ini sesuai dengan prinsip FIFO (First In First Out). Jika tidak menggunakan self._counter, tugas dengan prioritas sama tidak memiliki penanda urutan masuk yang jelas. Selain itu, jika tuple hanya berisi (priority, task_name), Python akan membandingkan nama tugas ketika prioritasnya sama, sehingga urutan pelayanan bisa berdasarkan urutan alfabet, bukan urutan kedatangan. Dengan adanya self._counter, pengurutan menjadi lebih stabil dan sesuai kebutuhan penjadwalan tugas CPU.

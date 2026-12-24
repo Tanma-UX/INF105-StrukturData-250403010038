@@ -139,6 +139,28 @@ def heap_sort_ascending(data_list):
     while not heap.is_empty():
         sorted_result.append(heap.extract_min())
     return sorted_result
+
+class TaskPriorityQueue:
+    """ADT Priority Queue untuk penjadwalan tugas CPU berbasis MinHeap."""
+    def __init__(self):
+        self._heap = MinHeap()
+        self._counter = 0   # Pemecah seri (tie-breaker) urutan FIFO jika prioritas sama
+
+    def is_empty(self):
+        return self._heap.is_empty()
+
+    def insert_task(self, priority, task_name):
+        """Menambahkan tugas dengan nilai prioritas (angka kecil = lebih tinggi)."""
+        # Tuple (priority, counter, task_name) menjamin perbandingan aman & stabil
+        self._heap.insert((priority, self._counter, task_name))
+        self._counter += 1
+
+    def get_highest_priority_task(self):
+        """Mengambil dan menghapus tugas paling mendesak."""
+        if self.is_empty():
+            raise IndexError("Antrean tugas kosong!")
+        priority, _, task_name = self._heap.extract_min()
+        return (priority, task_name)
             
 if __name__ == "__main__":
 
@@ -174,3 +196,17 @@ if __name__ == "__main__":
     print("\n=== HEAP SORT ===")
     print("Data awal:", data)
     print("Data terurut:", heap_sort_ascending(data))
+
+    # Tugas 3: CPU Task Scheduling
+    pq = TaskPriorityQueue()
+
+    pq.insert_task(3, "Compile Kode User")
+    pq.insert_task(1, "Interrupt Keyboard")
+    pq.insert_task(5, "Update Antivirus")
+    pq.insert_task(1, "Handle Memory Fault")
+    pq.insert_task(2, "Render Frame UI")
+
+    print("\n=== CPU TASK SCHEDULING ===")
+
+    while not pq.is_empty():
+        print(pq.get_highest_priority_task())
